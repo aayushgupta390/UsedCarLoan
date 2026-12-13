@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Login</title>
+<link rel="stylesheet" href="/styles.css" />
+<style>
+  body { display:flex; align-items:center; justify-content:center; min-height:100vh; }
+  .login-box { background:#fff; border:1px solid var(--border); border-radius:12px; padding:32px; width:320px; }
+  .login-box h1 { font-size:1.3rem; margin-top:0; }
+  .login-box label { display:block; font-weight:600; margin:12px 0 6px; font-size:0.9rem; }
+  .login-box input { width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; }
+  .login-box button { margin-top:18px; width:100%; padding:11px; background:var(--brand); color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer; }
+  #err { color:#b3261e; font-weight:600; margin-top:10px; min-height:1.2em; }
+</style>
+</head>
+<body>
+  <div class="login-box">
+    <h1>Admin Login</h1>
+    <form id="loginForm">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" autocomplete="username" required />
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required />
+      <button type="submit">Log In</button>
+      <p id="err"></p>
+    </form>
+  </div>
+  <script src="/admin-login.js"></script>
+</body>
+</html>

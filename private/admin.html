@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Leads Dashboard</title>
+<link rel="stylesheet" href="/styles.css" />
+<style>
+  body { background: var(--bg); }
+  .bar { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; background:#fff; border-bottom:1px solid var(--border); }
+  .bar h1 { font-size:1.2rem; margin:0; }
+  .actions a, .actions button { margin-left:10px; }
+  .actions a, .actions button {
+    background:var(--brand); color:#fff; border:none; padding:8px 14px; border-radius:6px;
+    text-decoration:none; font-weight:600; cursor:pointer; font-size:0.9rem;
+  }
+  .actions .logout { background:#5b6472; }
+  table { width:100%; border-collapse:collapse; background:#fff; margin:20px auto; max-width:1300px; }
+  th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; font-size:0.85rem; white-space:nowrap; }
+  th { background:#f0f3f8; position:sticky; top:0; }
+  .wrap-table { overflow-x:auto; padding: 0 20px; }
+  .empty { text-align:center; color:var(--muted); padding:40px; }
+  .icici-btn { background:#2e7d32; color:#fff; border:none; padding:6px 10px; border-radius:6px; cursor:pointer; font-size:0.8rem; }
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); align-items:center; justify-content:center; z-index:100; }
+  .modal-overlay.open { display:flex; }
+  .modal { background:#fff; border-radius:8px; padding:20px; width:600px; max-width:92vw; max-height:85vh; display:flex; flex-direction:column; }
+  .modal h2 { margin-top:0; font-size:1.05rem; }
+  .modal select { margin-bottom:10px; padding:6px; }
+  .modal textarea { flex:1; min-height:280px; font-family:monospace; font-size:0.8rem; padding:8px; }
+  .modal .modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:12px; }
+  .modal .modal-actions button { padding:8px 14px; border-radius:6px; border:none; cursor:pointer; font-weight:600; }
+  .modal .close-btn { background:#5b6472; color:#fff; }
+  .modal .send-btn { background:var(--brand); color:#fff; }
+  .modal pre { background:#f4f4f4; padding:10px; border-radius:6px; max-height:160px; overflow:auto; font-size:0.75rem; white-space:pre-wrap; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <h1>📋 Car Loan Leads</h1>
+    <div class="actions">
+      <a href="/admin/api/leads.csv">Export CSV</a>
+      <button id="logoutBtn" class="logout">Log Out</button>
+    </div>
+  </div>
+
+  <div class="wrap-table">
+    <table id="leadsTable">
+      <thead>
+        <tr>
+          <th>Submitted</th><th>Name</th><th>Phone</th><th>Email</th><th>City</th>
+          <th>Car Type</th><th>Make/Model</th><th>Loan Amt</th><th>Down Pmt</th>
+          <th>Employment</th><th>Employer</th><th>Income</th><th>Message</th><th>ICICI</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p id="emptyMsg" class="empty" style="display:none;">No leads submitted yet.</p>
+  </div>
+
+  <div id="iciciModal" class="modal-overlay">
+    <div class="modal">
+      <h2>Call ICICI Auto Loan API</h2>
+      <select id="iciciAction">
+        <option value="file-generator">File Generator (generate sanction letter)</option>
+        <option value="auto-mail">Auto Mail (email a document)</option>
+        <option value="loan-disbursal">Loan Disbursal</option>
+      </select>
+      <textarea id="iciciPayload" spellcheck="false"></textarea>
+      <pre id="iciciResult" style="display:none;"></pre>
+      <div class="modal-actions">
+        <button class="close-btn" id="iciciClose">Close</button>
+        <button class="send-btn" id="iciciSend">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/admin-dashboard.js"></script>
+</body>
+</html>

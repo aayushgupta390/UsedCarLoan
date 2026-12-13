@@ -1,0 +1,279 @@
+:root {
+  --brand: #0b5fff;
+  --brand-dark: #073ea8;
+  --bg: #f7f9fc;
+  --text: #1a2233;
+  --muted: #5b6472;
+  --card: #ffffff;
+  --border: #e2e6ed;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.call-btn {
+  background: var(--brand);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.hero {
+  background: linear-gradient(135deg, #0b5fff 0%, #063e9e 100%);
+  color: #fff;
+  padding: 60px 0;
+}
+
+.hero-copy h1 {
+  font-size: 2.1rem;
+  margin: 0 0 16px;
+  max-width: 700px;
+}
+
+.hero-copy p {
+  max-width: 650px;
+  opacity: 0.95;
+}
+
+.hero-tagline {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.hero-copy h2 {
+  max-width: 700px;
+  font-size: 1.4rem;
+}
+
+.highlights {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.highlights li {
+  margin-bottom: 6px;
+}
+
+.cta-btn {
+  display: inline-block;
+  background: #fff;
+  color: var(--brand);
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-top: 10px;
+}
+
+.info-section {
+  padding: 48px 0;
+}
+
+.info-section h2 {
+  margin: 0 0 24px;
+}
+
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.advantage-card {
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.advantage-card h3 {
+  margin: 0 0 12px;
+  color: var(--brand-dark);
+}
+
+.advantage-card p {
+  margin: 0;
+}
+
+.features-section {
+  background: var(--card);
+}
+
+.features-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 36px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.features-list li::marker {
+  color: var(--brand);
+}
+
+.offer-note {
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+#lead-form {
+  scroll-margin-top: 130px;
+}
+
+.form-section {
+  padding: 50px 0 70px;
+}
+
+.form-section h2 {
+  margin-bottom: 4px;
+}
+
+.form-sub {
+  color: var(--muted);
+  margin-top: 0;
+}
+
+form {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-top: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 20px;
+}
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+
+.consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 20px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.consent input {
+  margin-top: 3px;
+}
+
+.submit-btn {
+  margin-top: 20px;
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  padding: 13px 28px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#formStatus {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+#formStatus.success { color: #16794b; }
+#formStatus.error { color: #b3261e; }
+
+.site-footer {
+  background: #101725;
+  color: #b9c2d0;
+  padding: 24px 0;
+  font-size: 0.85rem;
+}
+
+.site-footer a { color: #9fc2ff; }
+
+.site-footer .disclaimer {
+  font-size: 0.625rem;
+  line-height: 1.5;
+}
+
+.site-footer .disclaimer strong {
+  font-weight: 400;
+}
+
+@media (max-width: 640px) {
+  .form-grid,
+  .advantages-grid,
+  .features-list { grid-template-columns: 1fr; }
+  .hero-copy h1 { font-size: 1.6rem; }
+}
